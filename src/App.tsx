@@ -82,7 +82,7 @@ function App() {
             </div>
           </div>
 
-          <div className="relative z-10 text-center">
+          <div className="relative z-10 -translate-y-[15vh] text-center">
             <h1
               className={`${h} text-7xl leading-none font-semibold text-white sm:text-8xl md:text-9xl`}
               style={{ animationDelay: '0.2s' }}
@@ -114,8 +114,8 @@ function App() {
               Приглашаем вас на&nbsp;нашу свадьбу!
             </p>
             <div className="fade-up mt-8">
-              <p className="text-xs tracking-[0.25em] uppercase text-warm-light sm:text-sm">
-                Среда, 17 июня 2026
+              <p className="text-lg font-bold tracking-[0.25em] uppercase text-warm-dark sm:text-xl md:text-2xl">
+                17 июня 2026
               </p>
             </div>
           </div>
@@ -164,31 +164,37 @@ function App() {
         <Divider />
 
         {/* ═══════ ЛОКАЦИЯ ═══════ */}
-        <section className="px-6 py-20 md:py-28">
-          <div className="mx-auto max-w-lg text-center">
-            <h2 className="fade-up mb-4 text-2xl font-semibold tracking-[0.2em] uppercase sm:text-3xl md:text-4xl">
+        <section className="relative overflow-hidden px-6 py-20 md:py-28">
+          <img
+            src="/rest.png"
+            alt=""
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+          <div className="absolute inset-0 bg-black/50" />
+          <div className="relative z-10 mx-auto max-w-lg text-center">
+            <h2 className="fade-up mb-4 text-2xl font-semibold tracking-[0.2em] uppercase text-white sm:text-3xl md:text-4xl">
               Локация
             </h2>
             <div className="fade-up bg-champagne mx-auto mb-16 h-px w-12" />
 
             <div className="fade-up">
-              <p className="text-warm-muted mb-6 text-lg leading-relaxed md:text-xl">
+              <p className="mb-6 text-lg leading-relaxed text-white/80 md:text-xl">
                 Наше торжество пройдёт в
               </p>
-              <p className="text-warm-dark mb-6 text-2xl font-semibold md:text-3xl">
+              <p className="mb-6 text-2xl font-semibold text-white md:text-3xl">
                 Bon App Cafe
               </p>
-              <p className="text-warm-muted mb-1 text-base md:text-lg">
+              <p className="mb-1 text-base text-white/80 md:text-lg">
                 Москва, Никольская улица, дом&nbsp;25
               </p>
-              <p className="text-warm-light mb-10 text-sm">м.&nbsp;Лубянка</p>
+              <p className="mb-10 text-sm text-white/60">м.&nbsp;Лубянка</p>
             </div>
 
             <a
               href="https://yandex.ru/maps/?text=Bon+App+Cafe+Москва+Никольская+25"
               target="_blank"
               rel="noopener noreferrer"
-              className="fade-up border-champagne text-champagne hover:bg-champagne inline-block border px-8 py-3 text-sm tracking-[0.2em] uppercase transition-colors duration-300 hover:text-white"
+              className="fade-up inline-block border border-white/70 px-8 py-3 text-sm tracking-[0.2em] uppercase text-white transition-colors duration-300 hover:bg-white hover:text-black"
             >
               Перейти на карту
             </a>
