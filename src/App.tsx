@@ -1,9 +1,25 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
+
+type EnvelopeState = 'closed' | 'opening' | 'opened'
 
 function App() {
   const containerRef = useRef<HTMLDivElement>(null)
+  const [envelope, setEnvelope] = useState<EnvelopeState>('closed')
 
   useEffect(() => {
+    if (envelope !== 'opened') {
+      document.body.style.overflow = 'hidden'
+    } else {
+      document.body.style.overflow = ''
+    }
+    return () => {
+      document.body.style.overflow = ''
+    }
+  }, [envelope])
+
+  useEffect(() => {
+    if (envelope !== 'opened') return
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -19,167 +35,248 @@ function App() {
     elements?.forEach((el) => observer.observe(el))
 
     return () => observer.disconnect()
-  }, [])
+  }, [envelope])
+
+  const handleOpen = () => {
+    setEnvelope('opening')
+    setTimeout(() => setEnvelope('opened'), 1300)
+  }
+
+  const h = envelope === 'opened' ? 'hero-animate' : 'opacity-0'
 
   return (
-    <div ref={containerRef} className="min-h-screen select-none">
-      {/* ═══════ HERO ═══════ */}
-      <section className="relative flex min-h-svh flex-col items-center justify-center overflow-hidden px-6">
-        <div className="scroll-bounce absolute top-8 left-1/2 flex -translate-x-1/2 flex-col items-center gap-1.5">
-          <span className="text-warm-light text-[10px] font-medium tracking-[0.35em] uppercase">
-            Листайте вниз
-          </span>
-          <svg
-            className="text-warm-light h-4 w-4"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            viewBox="0 0 24 24"
+    <>
+      {envelope !== 'opened' && (
+        <Envelope isOpening={envelope === 'opening'} onOpen={handleOpen} />
+      )}
+
+      <div
+        ref={containerRef}
+        className={`min-h-screen select-none ${envelope !== 'opened' ? 'invisible' : ''}`}
+      >
+        {/* ═══════ HERO ═══════ */}
+        <section className="relative flex min-h-svh flex-col items-center justify-center overflow-hidden px-6">
+          <div
+            className={`${h} absolute top-8 left-1/2 -translate-x-1/2`}
+            style={{ animationDelay: '0s' }}
           >
-            <path strokeLinecap="round" strokeLinejoin="round" d="M6 9l6 6 6-6" />
-          </svg>
-        </div>
-
-        <div className="text-center">
-          <h1
-            className="hero-animate text-7xl leading-none font-semibold sm:text-8xl md:text-9xl"
-            style={{ animationDelay: '0.2s' }}
-          >
-            Гоша
-          </h1>
-          <p
-            className="hero-animate text-champagne my-3 text-3xl italic sm:text-4xl md:my-5 md:text-5xl"
-            style={{ animationDelay: '0.5s' }}
-          >
-            и
-          </p>
-          <h1
-            className="hero-animate text-7xl leading-none font-semibold sm:text-8xl md:text-9xl"
-            style={{ animationDelay: '0.8s' }}
-          >
-            Арина
-          </h1>
-        </div>
-
-        <div
-          className="hero-animate mt-12 text-center md:mt-16"
-          style={{ animationDelay: '1.2s' }}
-        >
-          <p className="text-warm-muted mx-auto max-w-sm text-lg leading-relaxed md:text-xl">
-            Дорогие родные и&nbsp;близкие!
-            <br />
-            Приглашаем вас на&nbsp;нашу свадьбу!
-          </p>
-        </div>
-
-        <div className="hero-animate mt-8" style={{ animationDelay: '1.5s' }}>
-          <p className="text-warm-light text-xs tracking-[0.25em] uppercase sm:text-sm">
-            Среда, 17 июня 2026
-          </p>
-        </div>
-      </section>
-
-      <Divider />
-
-      {/* ═══════ ПРОГРАММА ═══════ */}
-      <section className="bg-cream px-6 py-20 md:py-28">
-        <div className="mx-auto max-w-lg text-center">
-          <h2 className="fade-up mb-4 text-2xl font-semibold tracking-[0.2em] uppercase sm:text-3xl md:text-4xl">
-            Программа
-          </h2>
-          <div className="fade-up bg-champagne mx-auto mb-16 h-px w-12" />
-
-          <div className="fade-up">
-            <TimelineItem
-              time="--:--"
-              title="Сбор гостей"
-              description="Подарите нам свою улыбку и возьмите с&nbsp;собой хорошее настроение"
-            />
+            <div className="scroll-bounce flex flex-col items-center gap-1.5">
+              <span className="text-warm-light text-[10px] font-medium tracking-[0.35em] uppercase">
+                Листайте вниз
+              </span>
+              <svg
+                className="text-warm-light h-4 w-4"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                viewBox="0 0 24 24"
+              >
+                <path strokeLinecap="round" strokeLinejoin="round" d="M6 9l6 6 6-6" />
+              </svg>
+            </div>
           </div>
 
-          <TimelineConnector />
-
-          <div className="fade-up">
-            <TimelineItem
-              time="--:--"
-              title="Банкет"
-              description="Самое время для вкусной еды, танцев и&nbsp;развлечений"
-            />
-          </div>
-
-          <TimelineConnector />
-
-          <div className="fade-up">
-            <TimelineItem
-              time="--:--"
-              title="Окончание мероприятия"
-              description="Надеемся, этот вечер вам понравится"
-            />
-          </div>
-        </div>
-      </section>
-
-      <Divider />
-
-      {/* ═══════ ЛОКАЦИЯ ═══════ */}
-      <section className="px-6 py-20 md:py-28">
-        <div className="mx-auto max-w-lg text-center">
-          <h2 className="fade-up mb-4 text-2xl font-semibold tracking-[0.2em] uppercase sm:text-3xl md:text-4xl">
-            Локация
-          </h2>
-          <div className="fade-up bg-champagne mx-auto mb-16 h-px w-12" />
-
-          <div className="fade-up">
-            <p className="text-warm-muted mb-6 text-lg leading-relaxed md:text-xl">
-              Наше торжество пройдёт в
+          <div className="text-center">
+            <h1
+              className={`${h} text-7xl leading-none font-semibold sm:text-8xl md:text-9xl`}
+              style={{ animationDelay: '0.2s' }}
+            >
+              Гоша
+            </h1>
+            <p
+              className={`${h} text-champagne my-3 text-3xl italic sm:text-4xl md:my-5 md:text-5xl`}
+              style={{ animationDelay: '0.5s' }}
+            >
+              и
             </p>
-            <p className="text-warm-dark mb-6 text-2xl font-semibold md:text-3xl">
-              Bon App Cafe
-            </p>
-            <p className="text-warm-muted mb-1 text-base md:text-lg">
-              Москва, Никольская улица, дом&nbsp;25
-            </p>
-            <p className="text-warm-light mb-10 text-sm">м.&nbsp;Лубянка</p>
+            <h1
+              className={`${h} text-7xl leading-none font-semibold sm:text-8xl md:text-9xl`}
+              style={{ animationDelay: '0.8s' }}
+            >
+              Арина
+            </h1>
           </div>
 
-          <a
-            href="https://yandex.ru/maps/?text=Bon+App+Cafe+Москва+Никольская+25"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="fade-up border-champagne text-champagne hover:bg-champagne inline-block border px-8 py-3 text-sm tracking-[0.2em] uppercase transition-colors duration-300 hover:text-white"
+          <div
+            className={`${h} mt-12 text-center md:mt-16`}
+            style={{ animationDelay: '1.2s' }}
           >
-            Перейти на карту
-          </a>
-        </div>
-      </section>
+            <p className="text-warm-muted mx-auto max-w-sm text-lg leading-relaxed md:text-xl">
+              Дорогие родные и&nbsp;близкие!
+              <br />
+              Приглашаем вас на&nbsp;нашу свадьбу!
+            </p>
+          </div>
 
-      <Divider />
+          <div className={`${h} mt-8`} style={{ animationDelay: '1.5s' }}>
+            <p className="text-warm-light text-xs tracking-[0.25em] uppercase sm:text-sm">
+              Среда, 17 июня 2026
+            </p>
+          </div>
+        </section>
 
-      {/* ═══════ ДРЕСС-КОД ═══════ */}
-      <section className="bg-cream px-6 py-20 md:py-28">
-        <div className="mx-auto max-w-lg text-center">
-          <h2 className="fade-up mb-4 text-2xl font-semibold tracking-[0.2em] uppercase sm:text-3xl md:text-4xl">
-            Дресс-код
+        <Divider />
+
+        {/* ═══════ ПРОГРАММА ═══════ */}
+        <section className="bg-cream px-6 py-20 md:py-28">
+          <div className="mx-auto max-w-lg text-center">
+            <h2 className="fade-up mb-4 text-2xl font-semibold tracking-[0.2em] uppercase sm:text-3xl md:text-4xl">
+              Программа
+            </h2>
+            <div className="fade-up bg-champagne mx-auto mb-16 h-px w-12" />
+
+            <div className="fade-up">
+              <TimelineItem
+                time="--:--"
+                title="Сбор гостей"
+                description="Подарите нам свою улыбку и возьмите с&nbsp;собой хорошее настроение"
+              />
+            </div>
+
+            <TimelineConnector />
+
+            <div className="fade-up">
+              <TimelineItem
+                time="--:--"
+                title="Банкет"
+                description="Самое время для вкусной еды, танцев и&nbsp;развлечений"
+              />
+            </div>
+
+            <TimelineConnector />
+
+            <div className="fade-up">
+              <TimelineItem
+                time="--:--"
+                title="Окончание мероприятия"
+                description="Надеемся, этот вечер вам понравится"
+              />
+            </div>
+          </div>
+        </section>
+
+        <Divider />
+
+        {/* ═══════ ЛОКАЦИЯ ═══════ */}
+        <section className="px-6 py-20 md:py-28">
+          <div className="mx-auto max-w-lg text-center">
+            <h2 className="fade-up mb-4 text-2xl font-semibold tracking-[0.2em] uppercase sm:text-3xl md:text-4xl">
+              Локация
+            </h2>
+            <div className="fade-up bg-champagne mx-auto mb-16 h-px w-12" />
+
+            <div className="fade-up">
+              <p className="text-warm-muted mb-6 text-lg leading-relaxed md:text-xl">
+                Наше торжество пройдёт в
+              </p>
+              <p className="text-warm-dark mb-6 text-2xl font-semibold md:text-3xl">
+                Bon App Cafe
+              </p>
+              <p className="text-warm-muted mb-1 text-base md:text-lg">
+                Москва, Никольская улица, дом&nbsp;25
+              </p>
+              <p className="text-warm-light mb-10 text-sm">м.&nbsp;Лубянка</p>
+            </div>
+
+            <a
+              href="https://yandex.ru/maps/?text=Bon+App+Cafe+Москва+Никольская+25"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="fade-up border-champagne text-champagne hover:bg-champagne inline-block border px-8 py-3 text-sm tracking-[0.2em] uppercase transition-colors duration-300 hover:text-white"
+            >
+              Перейти на карту
+            </a>
+          </div>
+        </section>
+
+        <Divider />
+
+        {/* ═══════ ДРЕСС-КОД ═══════ */}
+        <section className="bg-cream px-6 py-20 md:py-28">
+          <div className="mx-auto max-w-lg text-center">
+            <h2 className="fade-up mb-4 text-2xl font-semibold tracking-[0.2em] uppercase sm:text-3xl md:text-4xl">
+              Дресс-код
+            </h2>
+            <div className="fade-up bg-champagne mx-auto mb-16 h-px w-12" />
+
+            <p className="fade-up text-warm-muted mx-auto max-w-md text-lg leading-relaxed md:text-xl">
+              Мы трепетно относимся к&nbsp;подготовке нашего праздника
+              и&nbsp;будем рады, если ваш образ будет выдержан
+              в&nbsp;нежных, пастельных тонах.
+              Просим избегать ярких и&nbsp;тёмных оттенков.
+            </p>
+          </div>
+        </section>
+
+        <Divider />
+
+        {/* ═══════ FOOTER ═══════ */}
+        <section className="px-6 py-24 text-center md:py-32">
+          <h2 className="fade-up text-4xl font-semibold sm:text-5xl md:text-6xl">
+            Ждём&nbsp;Вас!
           </h2>
-          <div className="fade-up bg-champagne mx-auto mb-16 h-px w-12" />
+        </section>
+      </div>
+    </>
+  )
+}
 
-          <p className="fade-up text-warm-muted mx-auto max-w-md text-lg leading-relaxed md:text-xl">
-            Мы трепетно относимся к&nbsp;подготовке нашего праздника
-            и&nbsp;будем рады, если ваш образ будет выдержан
-            в&nbsp;нежных, пастельных тонах.
-            Просим избегать ярких и&nbsp;тёмных оттенков.
-          </p>
-        </div>
-      </section>
+/* ── Envelope ── */
 
-      <Divider />
+function Envelope({
+  isOpening,
+  onOpen,
+}: {
+  isOpening: boolean
+  onOpen: () => void
+}) {
+  return (
+    <div className={`envelope-overlay ${isOpening ? 'envelope-opening' : ''}`}>
+      <svg
+        className="envelope-lines pointer-events-none absolute inset-0 h-full w-full"
+        viewBox="0 0 100 100"
+        preserveAspectRatio="none"
+      >
+        <line className="envelope-line" x1="0" y1="0" x2="50" y2="53" />
+        <line className="envelope-line" x1="100" y1="0" x2="50" y2="53" />
+        <line className="envelope-line" x1="0" y1="100" x2="50" y2="53" />
+        <line className="envelope-line" x1="100" y1="100" x2="50" y2="53" />
+      </svg>
 
-      {/* ═══════ FOOTER ═══════ */}
-      <section className="px-6 py-24 text-center md:py-32">
-        <h2 className="fade-up text-4xl font-semibold sm:text-5xl md:text-6xl">
-          Ждём&nbsp;Вас!
-        </h2>
-      </section>
+      <p className="envelope-title">
+        Приглашаем на
+        <br />
+        нашу свадьбу
+      </p>
+
+      <button
+        className="envelope-seal"
+        onClick={!isOpening ? onOpen : undefined}
+        aria-label="Открыть приглашение"
+      >
+        <svg viewBox="0 0 100 90" className="envelope-heart">
+          <defs>
+            <radialGradient id="wax" cx="40%" cy="35%" r="65%">
+              <stop offset="0%" stopColor="#8B3A4A" />
+              <stop offset="100%" stopColor="#5A1E2C" />
+            </radialGradient>
+          </defs>
+          <path
+            d="M50,85 C25,68 0,48 0,28 C0,12 13,0 28,0 C38,0 47,6 50,15 C53,6 62,0 72,0 C87,0 100,12 100,28 C100,48 75,68 50,85Z"
+            fill="url(#wax)"
+          />
+        </svg>
+        <span className="envelope-seal-label">
+          открыть
+          <br />
+          здесь
+        </span>
+      </button>
+
+      <div className="envelope-footer">
+        <p className="envelope-footer-love">with love,</p>
+        <p className="envelope-footer-names">Гоша и Арина</p>
+      </div>
     </div>
   )
 }
