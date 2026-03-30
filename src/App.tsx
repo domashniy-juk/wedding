@@ -280,7 +280,7 @@ function Envelope({
       </button>
 
       <div className="envelope-footer">
-        <p className="envelope-footer-love">with love,</p>
+        <p className="envelope-footer-love">С любовью,</p>
         <p className="envelope-footer-names">Гоша и Арина</p>
       </div>
     </div>
