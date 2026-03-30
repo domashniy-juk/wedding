@@ -55,11 +55,11 @@ function App() {
         className={`min-h-screen select-none ${envelope !== 'opened' ? 'invisible' : ''}`}
       >
         {/* ═══════ HERO ═══════ */}
-        <section className="relative flex min-h-svh flex-col items-center justify-center overflow-hidden px-6">
+        <section className="relative flex min-h-svh flex-col items-center justify-center overflow-hidden bg-black px-6">
           <img
             src="/option_1.png"
             alt=""
-            className="absolute inset-0 h-full w-full object-cover object-top"
+            className="absolute inset-0 h-full w-full object-cover object-top md:object-contain"
           />
           <div className="absolute inset-0 bg-black/50" />
           <div
@@ -103,21 +103,21 @@ function App() {
             </h1>
           </div>
 
-          <div
-            className={`${h} relative z-10 mt-12 text-center md:mt-16`}
-            style={{ animationDelay: '1.2s' }}
-          >
-            <p className="mx-auto max-w-sm text-lg leading-relaxed text-white/80 md:text-xl">
+        </section>
+
+        {/* ═══════ ПРИГЛАШЕНИЕ (slide 2) ═══════ */}
+        <section className="bg-cream px-6 py-20 md:py-28">
+          <div className="mx-auto max-w-lg text-center">
+            <p className="fade-up text-warm-muted mx-auto max-w-sm text-lg leading-relaxed md:text-xl">
               Дорогие родные и&nbsp;близкие!
               <br />
               Приглашаем вас на&nbsp;нашу свадьбу!
             </p>
-          </div>
-
-          <div className={`${h} relative z-10 mt-8`} style={{ animationDelay: '1.5s' }}>
-            <p className="text-xs tracking-[0.25em] uppercase text-white/70 sm:text-sm">
-              Среда, 17 июня 2026
-            </p>
+            <div className="fade-up mt-8">
+              <p className="text-xs tracking-[0.25em] uppercase text-warm-light sm:text-sm">
+                Среда, 17 июня 2026
+              </p>
+            </div>
           </div>
         </section>
 
