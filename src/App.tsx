@@ -56,16 +56,22 @@ function App() {
       >
         {/* ═══════ HERO ═══════ */}
         <section className="relative flex min-h-svh flex-col items-center justify-center overflow-hidden px-6">
+          <img
+            src="/option_1.png"
+            alt=""
+            className="absolute inset-0 h-full w-full object-cover object-top"
+          />
+          <div className="absolute inset-0 bg-black/50" />
           <div
-            className={`${h} absolute top-8 left-1/2 -translate-x-1/2`}
+            className={`${h} absolute top-8 left-1/2 z-10 -translate-x-1/2`}
             style={{ animationDelay: '0s' }}
           >
             <div className="scroll-bounce flex flex-col items-center gap-1.5">
-              <span className="text-warm-light text-[10px] font-medium tracking-[0.35em] uppercase">
+              <span className="text-[10px] font-medium tracking-[0.35em] uppercase text-white/60">
                 Листайте вниз
               </span>
               <svg
-                className="text-warm-light h-4 w-4"
+                className="h-4 w-4 text-white/60"
                 fill="none"
                 stroke="currentColor"
                 strokeWidth="1.5"
@@ -76,21 +82,21 @@ function App() {
             </div>
           </div>
 
-          <div className="text-center">
+          <div className="relative z-10 text-center">
             <h1
-              className={`${h} text-7xl leading-none font-semibold sm:text-8xl md:text-9xl`}
+              className={`${h} text-7xl leading-none font-semibold text-white sm:text-8xl md:text-9xl`}
               style={{ animationDelay: '0.2s' }}
             >
               Гоша
             </h1>
             <p
-              className={`${h} text-champagne my-3 text-3xl italic sm:text-4xl md:my-5 md:text-5xl`}
+              className={`${h} text-champagne-light my-3 text-3xl italic sm:text-4xl md:my-5 md:text-5xl`}
               style={{ animationDelay: '0.5s' }}
             >
               и
             </p>
             <h1
-              className={`${h} text-7xl leading-none font-semibold sm:text-8xl md:text-9xl`}
+              className={`${h} text-7xl leading-none font-semibold text-white sm:text-8xl md:text-9xl`}
               style={{ animationDelay: '0.8s' }}
             >
               Арина
@@ -98,18 +104,18 @@ function App() {
           </div>
 
           <div
-            className={`${h} mt-12 text-center md:mt-16`}
+            className={`${h} relative z-10 mt-12 text-center md:mt-16`}
             style={{ animationDelay: '1.2s' }}
           >
-            <p className="text-warm-muted mx-auto max-w-sm text-lg leading-relaxed md:text-xl">
+            <p className="mx-auto max-w-sm text-lg leading-relaxed text-white/80 md:text-xl">
               Дорогие родные и&nbsp;близкие!
               <br />
               Приглашаем вас на&nbsp;нашу свадьбу!
             </p>
           </div>
 
-          <div className={`${h} mt-8`} style={{ animationDelay: '1.5s' }}>
-            <p className="text-warm-light text-xs tracking-[0.25em] uppercase sm:text-sm">
+          <div className={`${h} relative z-10 mt-8`} style={{ animationDelay: '1.5s' }}>
+            <p className="text-xs tracking-[0.25em] uppercase text-white/70 sm:text-sm">
               Среда, 17 июня 2026
             </p>
           </div>
