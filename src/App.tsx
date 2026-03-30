@@ -269,8 +269,8 @@ function Envelope({
         <svg viewBox="0 0 100 90" className="envelope-heart">
           <defs>
             <radialGradient id="wax" cx="40%" cy="35%" r="65%">
-              <stop offset="0%" stopColor="#8B3A4A" />
-              <stop offset="100%" stopColor="#5A1E2C" />
+              <stop offset="0%" stopColor="#C9A87C" />
+              <stop offset="100%" stopColor="#8B6E47" />
             </radialGradient>
           </defs>
           <path
