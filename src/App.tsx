@@ -108,13 +108,13 @@ function App() {
         {/* ═══════ ПРИГЛАШЕНИЕ (slide 2) ═══════ */}
         <section className="bg-cream px-6 py-20 md:py-28">
           <div className="mx-auto max-w-lg text-center">
-            <p className="fade-up text-warm-muted mx-auto max-w-sm text-lg leading-relaxed md:text-xl">
+            <p className="fade-up text-warm-muted mx-auto max-w-sm text-[1.625rem] leading-relaxed md:text-[1.75rem]">
               Дорогие родные и&nbsp;близкие!
               <br />
               Приглашаем вас на&nbsp;нашу свадьбу!
             </p>
             <div className="fade-up mt-8">
-              <p className="text-lg font-bold tracking-[0.25em] uppercase text-warm-dark sm:text-xl md:text-2xl">
+              <p className="text-[1.625rem] font-bold tracking-[0.25em] uppercase text-warm-dark sm:text-[1.75rem] md:text-[2.5rem]">
                 17 июня 2026
               </p>
             </div>
@@ -126,14 +126,24 @@ function App() {
         {/* ═══════ ПРОГРАММА ═══════ */}
         <section className="bg-cream px-6 py-20 md:py-28">
           <div className="mx-auto max-w-lg text-center">
-            <h2 className="fade-up mb-4 text-2xl font-semibold tracking-[0.2em] uppercase sm:text-3xl md:text-4xl">
+            <h2 className="fade-up mb-4 text-[2rem] font-semibold tracking-[0.2em] uppercase sm:text-[2.375rem] md:text-[2.75rem]">
               Программа
             </h2>
             <div className="fade-up bg-champagne mx-auto mb-16 h-px w-12" />
 
             <div className="fade-up">
               <TimelineItem
-                time="--:--"
+                time="15:00"
+                title="Церемония регистрации брака"
+                description="Таганский ЗАГС <br /> Москва, Таганская улица, 44"
+              />
+            </div>
+
+            <TimelineConnector />
+
+            <div className="fade-up">
+              <TimelineItem
+                time="16:30"
                 title="Сбор гостей"
                 description="Подарите нам свою улыбку и возьмите с&nbsp;собой хорошее настроение"
               />
@@ -143,7 +153,7 @@ function App() {
 
             <div className="fade-up">
               <TimelineItem
-                time="--:--"
+                time="17:00"
                 title="Банкет"
                 description="Самое время для вкусной еды, танцев и&nbsp;развлечений"
               />
@@ -153,7 +163,7 @@ function App() {
 
             <div className="fade-up">
               <TimelineItem
-                time="--:--"
+                time="22:00"
                 title="Окончание мероприятия"
                 description="Надеемся, этот вечер вам понравится"
               />
@@ -172,29 +182,29 @@ function App() {
           />
           <div className="absolute inset-0 bg-black/50" />
           <div className="relative z-10 mx-auto max-w-lg text-center">
-            <h2 className="fade-up mb-4 text-2xl font-semibold tracking-[0.2em] uppercase text-white sm:text-3xl md:text-4xl">
+            <h2 className="fade-up mb-4 text-[2rem] font-semibold tracking-[0.2em] uppercase text-white sm:text-[2.375rem] md:text-[2.75rem]">
               Локация
             </h2>
             <div className="fade-up bg-champagne mx-auto mb-16 h-px w-12" />
 
             <div className="fade-up">
-              <p className="mb-6 text-lg leading-relaxed text-white/80 md:text-xl">
+              <p className="mb-6 text-[1.625rem] leading-relaxed text-white/80 md:text-[1.75rem]">
                 Наше торжество пройдёт в
               </p>
-              <p className="mb-6 text-2xl font-semibold text-white md:text-3xl">
+              <p className="mb-6 text-[2rem] font-semibold text-white md:text-[2.375rem]">
                 Bon App Cafe
               </p>
-              <p className="mb-1 text-base text-white/80 md:text-lg">
+              <p className="mb-1 text-[1.5rem] text-white/80 md:text-[1.625rem]">
                 Москва, Никольская улица, дом&nbsp;25
               </p>
-              <p className="mb-10 text-sm text-white/60">м.&nbsp;Лубянка</p>
+              <p className="mb-10 text-[1.375rem] text-white/60">м.&nbsp;Лубянка</p>
             </div>
 
             <a
               href="https://yandex.ru/maps/?text=Bon+App+Cafe+Москва+Никольская+25"
               target="_blank"
               rel="noopener noreferrer"
-              className="fade-up inline-block border border-white/70 px-8 py-3 text-sm tracking-[0.2em] uppercase text-white transition-colors duration-300 hover:bg-white hover:text-black"
+              className="fade-up inline-block border border-white/70 px-8 py-3 text-[1.375rem] tracking-[0.2em] uppercase text-white transition-colors duration-300 hover:bg-white hover:text-black"
             >
               Перейти на карту
             </a>
@@ -206,16 +216,13 @@ function App() {
         {/* ═══════ ДРЕСС-КОД ═══════ */}
         <section className="bg-cream px-6 py-20 md:py-28">
           <div className="mx-auto max-w-lg text-center">
-            <h2 className="fade-up mb-4 text-2xl font-semibold tracking-[0.2em] uppercase sm:text-3xl md:text-4xl">
+            <h2 className="fade-up mb-4 text-[2rem] font-semibold tracking-[0.2em] uppercase sm:text-[2.375rem] md:text-[2.75rem]">
               Дресс-код
             </h2>
             <div className="fade-up bg-champagne mx-auto mb-16 h-px w-12" />
 
-            <p className="fade-up text-warm-muted mx-auto max-w-md text-lg leading-relaxed md:text-xl">
-              Мы трепетно относимся к&nbsp;подготовке нашего праздника
-              и&nbsp;будем рады, если ваш образ будет выдержан
-              в&nbsp;нежных, пастельных тонах.
-              Просим избегать ярких и&nbsp;тёмных оттенков.
+            <p className="fade-up text-warm-muted mx-auto max-w-md text-[1.625rem] leading-relaxed md:text-[1.75rem]">
+              Дресс-кода у нас нет — нам важно, чтобы вы чувствовали себя комфортно. Будем рады видеть вас нарядными, красивыми и счастливыми!
             </p>
           </div>
         </section>
@@ -224,7 +231,7 @@ function App() {
 
         {/* ═══════ FOOTER ═══════ */}
         <section className="px-6 py-24 text-center md:py-32">
-          <h2 className="fade-up text-4xl font-semibold sm:text-5xl md:text-6xl">
+          <h2 className="fade-up text-[2.75rem] font-semibold sm:text-[3.5rem] md:text-[4.25rem]">
             Ждём&nbsp;Вас!
           </h2>
         </section>
@@ -299,7 +306,7 @@ function Divider() {
   return (
     <div className="flex items-center justify-center py-3">
       <div className="bg-sand h-px w-12" />
-      <span className="ornament-pulse text-champagne mx-3 text-sm">✦</span>
+      <span className="ornament-pulse text-champagne mx-3 text-[1.375rem]">✦</span>
       <div className="bg-sand h-px w-12" />
     </div>
   )
@@ -316,10 +323,10 @@ function TimelineItem({
 }) {
   return (
     <div>
-      <div className="text-champagne mb-3 text-3xl font-light md:text-4xl">{time}</div>
-      <h3 className="mb-2 text-xl font-semibold md:text-2xl">{title}</h3>
+      <div className="text-champagne mb-3 text-[2.375rem] font-light md:text-[2.75rem]">{time}</div>
+      <h3 className="mb-2 text-[1.75rem] font-semibold md:text-[2.5rem]">{title}</h3>
       <p
-        className="text-warm-muted leading-relaxed"
+        className="text-warm-muted text-[1.5rem] leading-relaxed"
         dangerouslySetInnerHTML={{ __html: description }}
       />
     </div>
